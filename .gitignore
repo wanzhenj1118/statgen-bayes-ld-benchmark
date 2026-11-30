@@ -1,0 +1,34 @@
+# R & Rcpp artifacts
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+.Rproj.user/
+*.o
+*.so
+*.dll
+src/*.o
+src/*.so
+
+# Large genomic data & external binaries (keep repo lightweight)
+data/
+*.bed
+*.bim
+*.fam
+*.pgen
+*.pvar
+*.psam
+*.vcf
+*.vcf.gz
+*.ldm*
+*.ma
+*.gwas
+*.tar.gz
+*.zip
+
+# Generated local figures/temp logs (keep results/.gitkeep and demo CSV if tracked explicitly)
+results/*.png
+results/*.pdf
+*.log
+.DS_Store
+__pycache__/
