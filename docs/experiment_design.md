@@ -55,4 +55,3 @@
   - Deterministic, seedable RNG so runs are reproducible and directly comparable with the R/Rcpp implementations.
 - **Validation**: reuse the Phase 1 checks — zero-LD analytical check, and numerical agreement with `src/sbayes_gibbs_pure.R` / `src/sbayes_gibbs.cpp` (posterior-mean $\hat{\beta}$ correlation $> 0.999$, matched $\hat{h}^2$).
 - **Benchmark**: wall-clock vs. `Rcpp` across $M \in \{200, 500, 1000, 2000\}$, plus thread-count scaling for block-parallel sweeps.
-- **Status**: not started — planned follow-up work.

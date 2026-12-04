@@ -26,7 +26,7 @@ data/
 *.tar.gz
 *.zip
 
-# Generated local figures/temp logs (keep results/.gitkeep and demo CSV if tracked explicitly)
+# Generated local figures/temp logs (keep results/.gitkeep)
 results/*.png
 results/*.pdf
 *.log

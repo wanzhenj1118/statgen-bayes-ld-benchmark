@@ -78,18 +78,6 @@ Rscript scripts/01_demo_pure_r.R
 
 This runs a compact block-LD simulation comparing matched LD, mismatched LD ($\lambda = 0$), and ridge-regularized LD ($\lambda \in \{0.05, 0.10, 0.20\}$), printing out-of-sample $R^2$, calibration slope, and MCMC stability metrics to `results/demo_ld_mismatch_summary.csv`.
 
-**Sample Quickstart Output** ($N_{\text{train}} = 3{,}000$, $N_{\text{test}} = 1{,}500$, $M = 120$ SNPs, true $h^2 = 0.40$, relative Frobenius LD mismatch $= 0.511$):
-
-| LD Setting | Ridge $\lambda$ | Test $R^2$ | Calibration Slope | Estimated $h^2$ | Split $\hat{R}$ ($h^2$) | ESS ($h^2$) | Diverged |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Matched_LD` | `0.00` | **0.4153** | **1.037** | **0.399** | 0.998 | 600.0 | FALSE |
-| `Mismatched_LD` | `0.00` | 0.3045 | 0.343 | 0.901 | 1.001 | 393.9 | FALSE |
-| `Mismatched_LD` | `0.05` | 0.3248 | 0.395 | 0.827 | 0.999 | 251.9 | FALSE |
-| `Mismatched_LD` | `0.10` | 0.3327 | 0.411 | 0.810 | 0.999 | 502.1 | FALSE |
-| `Mismatched_LD` | `0.20` | **0.3395** | 0.406 | 0.829 | 1.001 | 560.4 | FALSE |
-
-Notice how matched LD recovers the exact simulated heritability ($0.399 \approx 0.40$) and calibration slope ($1.037 \approx 1.0$), whereas cross-ancestry LD mismatch inflates estimated $h^2$ to $0.901$, severely compresses calibration slope ($0.343$), and reduces held-out $R^2$ by 27% — with ridge shrinkage ($\lambda$) monotonically recovering out-of-sample $R^2$ and MCMC mixing.
-
 ### 2. Install `Rcpp` & Run Speedup + Full Simulation Grid
 
 ```bash
@@ -115,11 +103,14 @@ See [`scripts/04_1000g_gctb_pipeline.sh`](scripts/04_1000g_gctb_pipeline.sh) and
 
 ## Roadmap
 
-- [x] Pure-R reference sampler + zero-dependency demo
-- [x] `Rcpp` sampler with equivalence tests and speedup benchmark
-- [x] Cross-ancestry LD-mismatch × ridge-$\lambda$ simulation grid
-- [x] 1000 Genomes (`chr22`, EUR vs. EAS) + `GCTB` / `SBayesRC` pipeline
-- [ ] **Rust port**: standalone native implementation of the same Gibbs sampler (planned; see [Phase 4 in `docs/experiment_design.md`](docs/experiment_design.md#phase-4-planned-native-rust-port-of-the-sampler))
+Planned phases, in order. Full protocol in [`docs/experiment_design.md`](docs/experiment_design.md).
+
+| Phase | Plan | Main artifacts |
+| :--- | :--- | :--- |
+| 1 | Correctness checks for the summary-stat Gibbs sampler (zero-LD analytical check; pure-R vs. `Rcpp` agreement) and a wall-clock speedup benchmark | `tests/`, `scripts/02_benchmark_rcpp_speedup.R` |
+| 2 | Controlled block-LD cross-ancestry mismatch grid: mismatch severity × ridge $\lambda$ × polygenicity, scored by out-of-sample $R^2$, calibration slope, divergence rate, $\hat{R}$, ESS | `scripts/03_ld_mismatch_grid.R`, result tables and diagnostic plots |
+| 3 | Real-data validation on public 1000 Genomes `chr22` (EUR vs. EAS) with `PLINK2` / `GCTA` / `GCTB` / `SBayesRC` | `scripts/04_1000g_gctb_pipeline.sh`, comparison report |
+| 4 | Native Rust port of the same Gibbs sampler (see [Phase 4](docs/experiment_design.md#phase-4-planned-native-rust-port-of-the-sampler)) | `rust/` crate + CLI, equivalence tests and performance benchmark |
 
 ## References
 

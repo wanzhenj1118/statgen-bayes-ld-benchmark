@@ -1,6 +1,0 @@
-"setting","lambda","frob_mismatch","r2_test","cal_slope","h2_est","rhat_h2","ess_h2","diverged","diverged_iter","runtime_sec"
-"Matched_LD",0,0.511,0.4153,1.037,0.399,0.998,600,FALSE,NA,0.555
-"Mismatched_LD",0,0.511,0.3045,0.343,0.901,1.001,393.9,FALSE,NA,0.589
-"Mismatched_LD",0.05,0.511,0.3248,0.395,0.827,0.999,251.9,FALSE,NA,0.581
-"Mismatched_LD",0.1,0.511,0.3327,0.411,0.81,0.999,502.1,FALSE,NA,0.579
-"Mismatched_LD",0.2,0.511,0.3395,0.406,0.829,1.001,560.4,FALSE,NA,0.575
