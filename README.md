@@ -113,6 +113,14 @@ See [`scripts/04_1000g_gctb_pipeline.sh`](scripts/04_1000g_gctb_pipeline.sh) and
 
 ---
 
+## Roadmap
+
+- [x] Pure-R reference sampler + zero-dependency demo
+- [x] `Rcpp` sampler with equivalence tests and speedup benchmark
+- [x] Cross-ancestry LD-mismatch × ridge-$\lambda$ simulation grid
+- [x] 1000 Genomes (`chr22`, EUR vs. EAS) + `GCTB` / `SBayesRC` pipeline
+- [ ] **Rust port**: standalone native implementation of the same Gibbs sampler (planned; see [Phase 4 in `docs/experiment_design.md`](docs/experiment_design.md#phase-4-planned-native-rust-port-of-the-sampler))
+
 ## References
 
 1. Lloyd-Jones, L. R., Zeng, J., Sidorenko, J., et al. (2019). Improved polygenic prediction by Bayesian multiple regression on summary statistics (*SBayesR*). *Nature Communications*, 10, 5086.

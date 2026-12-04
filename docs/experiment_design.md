@@ -43,3 +43,16 @@
     1. Matched LD (`EAS GWAS + EAS LD` / `EUR GWAS + EUR LD`);
     2. Mismatched LD (`EAS GWAS + EUR LD`) with and without LD ridge shrinkage ($\lambda$).
   - Compare divergence frequency, runtime, and out-of-sample $R^2$.
+
+---
+
+## Phase 4 (Planned): Native Rust Port of the Sampler
+
+- **Goal**: Re-implement the summary-statistics Bayesian mixture Gibbs sampler as a standalone, dependency-light Rust crate, so the method can run without an R/Rcpp toolchain and can exploit multi-threaded, block-wise parallel updates.
+- **Planned scope** (`rust/`):
+  - `rust/src/lib.rs` — core sampler: $K$-component scale-mixture prior, exact log-Bayes-factor component sampling, $O(M)$ incremental residual updates, RSS monitoring and divergence detection.
+  - `rust/src/bin/` — CLI that reads GWAS summary statistics plus an LD reference matrix and writes posterior means, PIPs, $\hat{h}^2$, and convergence diagnostics (split $\hat{R}$, ESS).
+  - Deterministic, seedable RNG so runs are reproducible and directly comparable with the R/Rcpp implementations.
+- **Validation**: reuse the Phase 1 checks — zero-LD analytical check, and numerical agreement with `src/sbayes_gibbs_pure.R` / `src/sbayes_gibbs.cpp` (posterior-mean $\hat{\beta}$ correlation $> 0.999$, matched $\hat{h}^2$).
+- **Benchmark**: wall-clock vs. `Rcpp` across $M \in \{200, 500, 1000, 2000\}$, plus thread-count scaling for block-parallel sweeps.
+- **Status**: not started — planned follow-up work.
